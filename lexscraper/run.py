@@ -119,6 +119,14 @@ def _crawl(cfg, target, dry_run, fetcher, manifest, stats):
         url = find_next_page(page.text, url, cfg)
 
 
+def make_fetcher(cfg):
+    """A plain polite downloader, or a real browser when the site needs one."""
+    if cfg.render_js:
+        from .browser import BrowserFetcher
+        return BrowserFetcher(cfg)
+    return PoliteFetcher(cfg)
+
+
 def run(cfg, target, dry_run=False, fetcher=None):
     manifest = Manifest(cfg.manifest_path)
     stats = {
@@ -127,7 +135,7 @@ def run(cfg, target, dry_run=False, fetcher=None):
     }
     own_fetcher = fetcher is None
     if own_fetcher:
-        fetcher = PoliteFetcher(cfg)
+        fetcher = make_fetcher(cfg)
     try:
         _crawl(cfg, target, dry_run, fetcher, manifest, stats)
     finally:

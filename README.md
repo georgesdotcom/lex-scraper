@@ -60,7 +60,7 @@ Put the full EUR-Lex start URL in `config/eurlex_ecb.yaml` (key `start_url`). Th
 
 - Offline tests: 27 passed.
 - Live run on EUR-Lex: pending, the start URL has not been received yet. The page structure of EUR-Lex has not been checked against `discover.py` yet.
-- `render_js` is in the config but not built. If EUR-Lex answers a script with an empty 202 bot-check page, the run stops with a clear message (`ChallengeError`) and a browser-based fetch would have to be added.
+- `render_js: true` is built and tested live: a real browser (Edge, Chrome or Playwright Chromium) gets past the EUR-Lex bot check (empty 202 page). It needs `pip install playwright`. Live runs on 2026-12-08, 2026-12-04 and 2026-12-01 downloaded 3, 1 and 2 PDFs, 0 failed.
 - The early stop assumes the start URL is sorted newest first.
 
 ## Licences (open source only)

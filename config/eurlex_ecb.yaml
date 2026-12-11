@@ -1,15 +1,15 @@
 name: eurlex_ecb
-start_url: "PASTE_THE_FULL_START_URL_HERE"
+start_url: "https://eur-lex.europa.eu/search.html?locale=en&sortOneOrder=desc&sortOne=DD&DTS_DOM=EU_LAW&type=advanced&lang=en&SUBDOM_INIT=ECB_ACTS&DTS_SUBDOM=ECB_ACTS"
 user_agent: "Valoores-Intern-Scraper/1.0 (contact: Georgesandd.merheb@gmail.com)"
 delay_seconds: 1.5
 max_retries: 4
-render_js: false
+render_js: true
 language: EN
 date_field: date_of_document
 date_labels:
   date_of_document: ["Date of document", "Date of signature", "Date"]
   date_of_publication: ["Date of publication", "Publication date"]
-document_id_regex: "CELEX(?::|%3A)([0-9A-Z()_-]+)"
+document_id_regex: "uri=((?:CELEX|IMMC)(?::|%3A)[0-9A-Za-z()_/.-]+)"
 next_page_words: ["next", "next page", "›", "»", ">"]
 pdf_link_words: ["pdf"]
 stop_after_older: 10
